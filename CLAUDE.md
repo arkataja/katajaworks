@@ -5,7 +5,7 @@ hunting club sites (`../homepages`) on purpose: don't import from there or add c
 
 - **Two languages, always both.** Visitors see Finnish (`/`) and English (`/en`). A new visible
   text goes into `src/i18n.ts` (or `src/content/<collection>/<lang>.md`) in both. There is no
-  Swedish version on purpose; the front page only says we also serve in Swedish. Code,
+  Swedish version on purpose. Code,
   comments and docs are in English.
 - A new page: a component taking `lang`, one tiny page file per language, its path in each
   language in `paths` (`src/i18n.ts`), and its paths get checked by `scripts/smoke.ts`

@@ -14,4 +14,4 @@ description: Ohjelmistokehitystä ja verkkopalveluita – selkeästi, käytänn�
 ## Näin aloitetaan
 
 Kerro lyhyesti, mitä tarvitset – valmista määrittelyä ei tarvita. Käydään tilanne läpi
-yhdessä ja sovitaan sitten, miten edetään. Palvelemme suomeksi, ruotsiksi ja englanniksi.
+yhdessä ja sovitaan sitten, miten edetään. Palvelemme suomeksi ja englanniksi.

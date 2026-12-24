@@ -14,4 +14,4 @@ description: Software development and web services – clear, practical and with
 ## How we get started
 
 Tell us briefly what you need – no finished specification required. We go through the
-situation together and then agree on how to proceed. We work in Finnish, Swedish and English.
+situation together and then agree on how to proceed. We work in Finnish and English.

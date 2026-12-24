@@ -1,7 +1,6 @@
 # KatajaWorks
 
-The company website: a contact point in Finnish and English (we serve customers in
-Swedish too, but the site has no Swedish version).
+The company website: a contact point in Finnish and English.
 Astro 7, static pages on Cloudflare Workers; the contact form is the one dynamic page.
 
 | URL | File |
