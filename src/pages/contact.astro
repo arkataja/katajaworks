@@ -1,0 +1,73 @@
+---
+// The contact form's endpoint. POST: validate, rate-limit and email the message, then thank
+// the visitor or show the form again with the errors, in the language the form was sent in.
+// GET: the form on its own page. The message is never stored.
+export const prerender = false;
+
+import Base from "../layouts/Base.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { site } from "../site";
+import { allowContactMessage, contactInput, fieldErrors, type ContactInput } from "../lib/contact";
+import { sendContactMessage } from "../lib/email";
+import { isLang, paths, t, type Lang } from "../i18n";
+
+let lang: Lang = "fi";
+let values: Partial<ContactInput> = {};
+let errors: Record<string, string> = {};
+let sent = false;
+
+if (Astro.request.method === "POST") {
+  const form = await Astro.request.formData();
+  const formLang = form.get("lang");
+  if (isLang(formLang)) lang = formLang;
+  const f = t(lang).form;
+  values = { name: String(form.get("name") ?? ""), email: String(form.get("email") ?? ""), message: String(form.get("message") ?? "") };
+
+  if (String(form.get("website") ?? "") !== "") {
+    // The honeypot was filled in: a bot. Answer as if the message was sent, send nothing.
+    sent = true;
+  } else {
+    const parsed = contactInput(f).safeParse(values);
+    if (!parsed.success) {
+      errors = fieldErrors(parsed.error);
+      Astro.response.status = 400;
+    } else if (!(await allowContactMessage(Astro.request.headers.get("CF-Connecting-IP") ?? "unknown"))) {
+      errors = { _: `${f.tooMany} ${site.email}.` };
+      Astro.response.status = 429;
+    } else {
+      try {
+        await sendContactMessage({ ...parsed.data, lang });
+        sent = true;
+      } catch (e) {
+        console.error("Contact message failed:", (e as Error).message);
+        errors = { _: `${f.failed} ${site.email}.` };
+        Astro.response.status = 502;
+      }
+    }
+  }
+} else {
+  const queryLang = Astro.url.searchParams.get("lang");
+  if (isLang(queryLang)) lang = queryLang;
+}
+
+const f = t(lang).form;
+---
+
+<Base lang={lang} title={sent ? f.sentTitle : f.title} noindex>
+  <div class="wrap narrow page">
+    {
+      sent ? (
+        <div class="prose">
+          <h1>{f.sentTitle}</h1>
+          <p class="lead">{f.sentText}</p>
+          <p><a href={paths[lang].home}>← {f.back}</a></p>
+        </div>
+      ) : (
+        <>
+          <h1>{f.title}</h1>
+          <ContactForm lang={lang} values={values} errors={errors} />
+        </>
+      )
+    }
+  </div>
+</Base>

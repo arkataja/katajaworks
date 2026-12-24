@@ -1,0 +1,20 @@
+---
+// Not found. Built once (static), so it can't know the visitor's language: it says it in all three.
+import Base from "../layouts/Base.astro";
+import { LANGS, paths, t } from "../i18n";
+---
+
+<Base lang="fi" title={t("fi").notFoundTitle} noindex>
+  <div class="wrap page"><div class="prose">
+    {
+      LANGS.map((l) => (
+        <section lang={l}>
+          <h2>{t(l).notFoundTitle}</h2>
+          <p>
+            {t(l).notFoundText} <a href={paths[l].home}>{t(l).form.back}</a>
+          </p>
+        </section>
+      ))
+    }
+  </div></div>
+</Base>

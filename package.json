@@ -1,0 +1,28 @@
+{
+  "name": "katajaworks",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "types": "wrangler types --strict-vars=false",
+    "check": "npm run types && astro check",
+    "smoke": "node scripts/smoke.ts",
+    "verify": "npm run check && npm run build && npm run smoke",
+    "deploy": "node scripts/deploy.ts"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^14.4.10",
+    "@fontsource-variable/source-sans-3": "^5.3.1",
+    "astro": "^7.4.14",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.170.0"
+  }
+}

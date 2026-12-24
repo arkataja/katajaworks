@@ -1,0 +1,106 @@
+/* KatajaWorks: a calm, modern look. Two colors (--primary, --accent); the other shades are
+   mixed from them. White text goes on --primary, dark ink on --accent. */
+
+:root {
+  --primary: #1f4d4a; /* juniper green */
+  --accent: #e9bf72;
+  --ink: #1c2420;
+  --muted: #56605a;
+  --paper: #f7f7f5;
+  --card: #ffffff;
+  --line: #e1e3df;
+  --danger: #a3341f;
+  --tint: color-mix(in oklab, var(--primary) 12%, #fff);
+  --tint-line: color-mix(in oklab, var(--primary) 22%, #fff);
+  --deep: color-mix(in oklab, var(--primary) 55%, #0b100d);
+  --radius: 12px;
+  --font: "Source Sans 3 Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { font-family: var(--font); font-size: 112.5%; color: var(--ink); background: var(--paper); line-height: 1.6; -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+img { max-width: 100%; height: auto; }
+a { color: color-mix(in oklab, var(--primary) 85%, #000); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { line-height: 1.15; font-weight: 700; letter-spacing: -.02em; overflow-wrap: break-word; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 4.6vw, 3rem); margin: 0 0 1rem; }
+h2 { font-size: clamp(1.5rem, 3vw, 1.85rem); }
+h3 { font-size: 1.3rem; }
+p { margin: 0 0 1rem; }
+
+.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 10; }
+
+/* Header: logo and name, language switcher */
+.site-header { background: #fff; border-bottom: 1px solid var(--line); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .7rem; }
+.brand { display: flex; align-items: center; gap: .7rem; color: var(--ink); text-decoration: none; font-size: 1.2rem; font-weight: 700; line-height: 1.1; }
+.lang-switch { list-style: none; display: flex; gap: .15rem; margin: 0; padding: 0; }
+.lang-switch a { display: block; color: var(--ink); text-decoration: none; font-size: .8rem; font-weight: 700; letter-spacing: .04em; padding: .3rem .5rem; border-radius: 8px; border: 1px solid transparent; }
+.lang-switch a:hover { background: var(--tint); }
+.lang-switch a[aria-current] { background: var(--tint); border-color: var(--tint-line); }
+
+/* Hero */
+.hero {
+  color: #fff;
+  background:
+    radial-gradient(48rem 26rem at 88% -10%, color-mix(in oklab, var(--accent) 28%, transparent), transparent 70%),
+    linear-gradient(150deg, var(--primary), var(--deep));
+}
+.hero-inner { padding-block: clamp(3.5rem, 10vw, 7.5rem) clamp(3rem, 8vw, 6rem); }
+.hero h1 { color: #fff; font-size: clamp(2.6rem, 7.2vw, 5.2rem); font-weight: 750; line-height: 1.02; letter-spacing: -.03em; margin-bottom: 1.25rem; }
+.hero-lead { font-size: clamp(1.1rem, 2vw, 1.3rem); max-width: 40ch; color: rgb(255 255 255 / .9); margin-bottom: 2rem; }
+
+.btn { display: inline-block; background: var(--primary); color: #fff; border: 2px solid transparent; border-radius: 999px; padding: .6rem 1.4rem; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; line-height: 1.3; }
+.btn:hover { filter: brightness(1.1); text-decoration: none; }
+.btn-accent { background: var(--accent); color: var(--ink); }
+
+/* Text sections and pages */
+.section { padding-block: 3rem 3.5rem; }
+.prose { max-width: 68ch; }
+.prose h2 { margin: 2.5rem 0 .75rem; }
+.prose h2:first-child { margin-top: 0; }
+.prose .lead { font-size: 1.2rem; color: var(--muted); margin-bottom: 2rem; }
+.prose ul { padding-left: 1.3rem; margin: 0 0 1rem; }
+.prose li + li { margin-top: .3rem; }
+.prose li::marker { color: var(--primary); }
+.page { padding-block: 3rem 5rem; }
+
+/* Contact: details on the left, the form on the right */
+.contact-band { background: #fff; border-top: 1px solid var(--line); padding-block: 3.5rem; }
+.contact-layout { display: grid; gap: 1rem 4rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; }
+.contact-layout h2 { grid-column: 1 / -1; margin: 0 0 .5rem; }
+@media (max-width: 760px) { .contact-layout { grid-template-columns: 1fr; } }
+.contact-list { display: grid; gap: 1.25rem; margin: 0; }
+.contact-list dt { font-weight: 700; color: var(--muted); font-size: .95rem; margin-bottom: .25rem; }
+.contact-list dd { margin: 0; }
+.big-link { font-size: 1.3rem; font-weight: 600; overflow-wrap: anywhere; }
+.form-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem 1.6rem; }
+.form-card h3 { margin: 0 0 1rem; }
+
+/* Forms */
+.form { display: grid; gap: 1rem; }
+label { display: grid; gap: .3rem; font-weight: 600; font-size: .95rem; }
+label .hint { font-weight: 400; color: var(--muted); font-size: .85rem; }
+input, textarea { font: inherit; padding: .6rem .75rem; border: 1px solid #b4bdb5; border-radius: var(--radius); background: #fff; width: 100%; }
+input:focus, textarea:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.form-note { color: var(--muted); font-size: .9rem; margin: 0; }
+.notice { border-radius: 8px; padding: .8rem 1rem; }
+.notice.error { background: #fbeceb; border: 1px solid #e8bdb6; color: var(--danger); font-weight: 400; }
+/* The honeypot field: off screen, so people never fill it in. */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.narrow { max-width: 720px; }
+
+/* Footer */
+.site-footer { background: var(--deep); color: rgb(255 255 255 / .78); font-size: .95rem; }
+.site-footer a { color: #fff; }
+.site-footer address { font-style: normal; }
+.footer-name { color: #fff; font-size: 1.1rem; }
+.footer-inner { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); padding-block: 2.5rem; }
+.footer-end { text-align: right; }
+@media (max-width: 640px) { .footer-end { text-align: left; } }

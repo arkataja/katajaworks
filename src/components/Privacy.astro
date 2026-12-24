@@ -1,0 +1,23 @@
+---
+// The privacy notice in one language, from src/content/privacy/<lang>.md.
+import { getEntry, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import type { Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const entry = (await getEntry("privacy", lang))!;
+const { Content } = await render(entry);
+---
+
+<Base lang={lang} title={entry.data.title} description={entry.data.description} page="privacy">
+  <div class="wrap page">
+    <article class="prose">
+      <h1>{entry.data.title}</h1>
+      <p class="lead">{entry.data.description}</p>
+      <Content />
+    </article>
+  </div>
+</Base>

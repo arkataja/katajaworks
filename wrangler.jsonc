@@ -1,0 +1,25 @@
+// Cloudflare Worker for katajaworks: static pages + the contact form endpoint (/contact).
+{
+  "name": "katajaworks",
+  "main": "@astrojs/cloudflare/entrypoints/server",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "vars": {
+    // "console" = contact messages are only logged (development ONLY)
+    // "resend"  = sent via Resend (requires the RESEND_API_KEY secret)
+    "EMAIL_MODE": "console",
+    // Sender address on a domain verified in Resend. Replies go to the visitor.
+    "EMAIL_FROM_ADDRESS": "lomake@mail.example.com"
+  },
+  // Contact form rate limit per visitor IP: 3 sends a minute (the only periods offered are
+  // 10 and 60 seconds). With the honeypot field this keeps bots from flooding the inbox.
+  // namespace_id is any number unique in the Cloudflare account.
+  "ratelimits": [
+    {
+      "name": "CONTACT_LIMIT",
+      "namespace_id": "4101",
+      "simple": { "limit": 3, "period": 60 }
+    }
+  ]
+}

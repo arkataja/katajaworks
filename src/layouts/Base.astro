@@ -1,0 +1,87 @@
+---
+import "@fontsource-variable/source-sans-3";
+import "../styles/global.css";
+import { site } from "../site";
+import { LANGS, paths, t, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /** Which page of `paths` this is: the switcher and hreflang link to it in every language.
+   *  Leave out on pages that exist once (the form's result page): links go to the front pages. */
+  page?: keyof (typeof paths)["fi"];
+  noindex?: boolean;
+}
+const { lang, title, description, page, noindex = false } = Astro.props;
+const s = t(lang);
+const pageTitle = title ? `${title} – ${site.name}` : site.name;
+const href = (l: Lang) => paths[l][page ?? "home"];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="theme-color" content="#1f4d4a" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/logo.svg" />
+    <meta property="og:title" content={pageTitle} />
+    {description && <meta property="og:description" content={description} />}
+    {
+      page && (
+        <>
+          {LANGS.map((l) => (
+            <link rel="alternate" hreflang={l} href={site.url + href(l)} />
+          ))}
+          <link rel="alternate" hreflang="x-default" href={site.url + href("fi")} />
+        </>
+      )
+    }
+  </head>
+  <body>
+    <a class="skip" href="#content">{s.skipToContent}</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a href={paths[lang].home} class="brand" aria-label={`${site.name} – ${s.frontPage}`}>
+          <img src="/logo.svg" alt="" width="40" height="40" />
+          <span>{site.name}</span>
+        </a>
+        <ul class="lang-switch" aria-label={s.languageMenu}>
+          {
+            LANGS.map((l) => (
+              <li>
+                <a href={href(l)} lang={l} hreflang={l} aria-current={l === lang ? "true" : undefined} title={t(l).langName}>
+                  {l.toUpperCase()}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </header>
+
+    <main id="content">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div>
+          <strong class="footer-name">{site.name}</strong>
+          {site.businessId && <div>{s.businessId} {site.businessId}</div>}
+        </div>
+        <address>
+          {site.phone && <div><a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`}>{site.phone}</a></div>}
+          <div><a href={`mailto:${site.email}`}>{site.email}</a></div>
+        </address>
+        <div class="footer-end">
+          <a href={paths[lang].privacy}>{s.privacy}</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

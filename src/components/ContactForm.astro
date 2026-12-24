@@ -1,0 +1,42 @@
+---
+// The contact form: on the front page and again on /contact with the visitor's input and the
+// errors. Posts to /contact (src/pages/contact.astro), which emails the message.
+import { paths, t, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+  values?: { name?: string; email?: string; message?: string };
+  errors?: Record<string, string>;
+}
+const { lang, values = {}, errors = {} } = Astro.props;
+const f = t(lang).form;
+---
+
+<form class="form" method="post" action="/contact">
+  <input type="hidden" name="lang" value={lang} />
+  {/* Honeypot: hidden from people (and screen readers), filled in by bots. */}
+  <div class="hp" aria-hidden="true">
+    <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  {errors._ && <p class="notice error" role="alert">{errors._}</p>}
+  <label>
+    {f.name}
+    <input type="text" name="name" required maxlength="100" autocomplete="name" value={values.name} />
+    {errors.name && <span class="notice error">{errors.name}</span>}
+  </label>
+  <label>
+    {f.email}
+    <span class="hint">{f.emailHint}</span>
+    <input type="email" name="email" required maxlength="200" autocomplete="email" value={values.email} />
+    {errors.email && <span class="notice error">{errors.email}</span>}
+  </label>
+  <label>
+    {f.message}
+    <textarea name="message" required rows="6" maxlength="5000">{values.message}</textarea>
+    {errors.message && <span class="notice error">{errors.message}</span>}
+  </label>
+  <p class="form-note">
+    {f.privacyBefore}<a href={paths[lang].privacy}>{f.privacyLink}</a>{f.privacyAfter}
+  </p>
+  <div><button class="btn" type="submit">{f.send}</button></div>
+</form>
