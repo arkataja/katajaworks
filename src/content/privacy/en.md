@@ -5,7 +5,7 @@ description: How we handle the details sent with the contact form.
 
 ## Controller
 
-KatajaWorks, email info@katajaworks.example.com.
+KatajaWorks, email info@katajaworks.fi.
 
 ## What data is processed
 

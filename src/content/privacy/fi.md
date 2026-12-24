@@ -5,7 +5,7 @@ description: Miten käsittelemme yhteydenottolomakkeella lähetettyjä tietoja.
 
 ## Rekisterinpitäjä
 
-KatajaWorks, sähköposti info@katajaworks.example.com.
+KatajaWorks, sähköposti info@katajaworks.fi.
 
 ## Mitä tietoja käsitellään
 

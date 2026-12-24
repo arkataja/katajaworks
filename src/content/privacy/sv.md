@@ -5,7 +5,7 @@ description: Hur vi behandlar uppgifter som skickas med kontaktformuläret.
 
 ## Personuppgiftsansvarig
 
-KatajaWorks, e-post info@katajaworks.example.com.
+KatajaWorks, e-post info@katajaworks.fi.
 
 ## Vilka uppgifter som behandlas
 
