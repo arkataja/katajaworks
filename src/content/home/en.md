@@ -4,9 +4,12 @@ description: Software development and web services – clear, practical and with
 
 ## What we do
 
-- **Websites and web services** – fast, easy-to-use sites that are simple to keep up to date.
-- **Software development** – tailored tools and integrations that fit the way you work.
-- **Consulting** – help with technical choices, architecture and procurement, in plain language.
+- **Websites and web services**\
+  Fast, easy-to-use sites that are simple to keep up to date.
+- **Software development**\
+  Tailored tools and integrations that fit the way you work.
+- **Consulting**\
+  Help with technical choices, architecture and procurement, in plain language.
 
 ## How we get started
 

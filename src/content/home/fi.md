@@ -4,9 +4,12 @@ description: Ohjelmistokehitystä ja verkkopalveluita – selkeästi, käytänn�
 
 ## Mitä teemme
 
-- **Verkkosivut ja verkkopalvelut** – nopeat ja helppokäyttöiset sivustot, joita on helppo pitää ajan tasalla.
-- **Ohjelmistokehitys** – räätälöidyt työkalut ja integraatiot, jotka sopivat juuri teidän tapaanne toimia.
-- **Konsultointi** – apua teknisiin valintoihin, arkkitehtuuriin ja hankintoihin, ymmärrettävällä kielellä.
+- **Verkkosivut ja verkkopalvelut**\
+  Nopeat ja helppokäyttöiset sivustot, joita on helppo pitää ajan tasalla.
+- **Ohjelmistokehitys**\
+  Räätälöidyt työkalut ja integraatiot, jotka sopivat juuri teidän tapaanne toimia.
+- **Konsultointi**\
+  Apua teknisiin valintoihin, arkkitehtuuriin ja hankintoihin, ymmärrettävällä kielellä.
 
 ## Näin aloitetaan
 

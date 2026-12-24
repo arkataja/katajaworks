@@ -4,9 +4,12 @@ description: Programutveckling och webbtjänster – tydligt, praktiskt och utan
 
 ## Vad vi gör
 
-- **Webbplatser och webbtjänster** – snabba och lättanvända webbplatser som är enkla att hålla aktuella.
-- **Programutveckling** – skräddarsydda verktyg och integrationer som passar just ert sätt att arbeta.
-- **Konsultering** – hjälp med tekniska val, arkitektur och upphandlingar, på ett begripligt språk.
+- **Webbplatser och webbtjänster**\
+  Snabba och lättanvända webbplatser som är enkla att hålla aktuella.
+- **Programutveckling**\
+  Skräddarsydda verktyg och integrationer som passar just ert sätt att arbeta.
+- **Konsultering**\
+  Hjälp med tekniska val, arkitektur och upphandlingar, på ett begripligt språk.
 
 ## Så kommer vi igång
 

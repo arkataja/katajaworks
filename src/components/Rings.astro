@@ -1,0 +1,52 @@
+---
+// The hero's decoration: a juniper cross-section, generated at build time from a fixed seed so
+// every build draws the same rings. Juniper grows slowly: the rings are tight, uneven and a
+// little off-centre. Decorative only (aria-hidden); drawn outward once on load (see global.css).
+
+/** A small deterministic pseudo-random generator (mulberry32). */
+function random(seed: number) {
+  return () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let x = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const rnd = random(1988);
+const STEPS = 160;
+const OUTER = 300;
+
+// The ring shape: a few slow waves around the circle. Each ring inherits the previous ring's
+// shape with a small drift, so neighbouring rings run together like real growth.
+const waves = [2, 3, 5, 7].map((k) => ({ k, amp: 0, phase: rnd() * Math.PI * 2 }));
+const rings: { d: string; late: boolean }[] = [];
+let r = 5;
+while (r < OUTER) {
+  for (const w of waves) {
+    w.amp = Math.min(0.07, Math.max(-0.07, w.amp + (rnd() - 0.5) * 0.03 / w.k));
+    w.phase += (rnd() - 0.5) * 0.05;
+  }
+  // The pith is off-centre: rings grow more on one side (here the lower left).
+  const points: string[] = [];
+  for (let i = 0; i < STEPS; i++) {
+    const a = (i / STEPS) * Math.PI * 2;
+    const wobble = waves.reduce((sum, w) => sum + w.amp * Math.sin(w.k * a + w.phase), 0);
+    const lean = 1 + 0.22 * Math.cos(a - 2.4);
+    const radius = r * lean * (1 + wobble);
+    points.push(`${(radius * Math.cos(a)).toFixed(1)} ${(radius * Math.sin(a)).toFixed(1)}`);
+  }
+  // A wide ring (a good year) is drawn as darker latewood.
+  const step = 3 + rnd() * rnd() * 11;
+  rings.push({ d: `M${points.join("L")}Z`, late: step > 8 });
+  r += step;
+}
+---
+
+<svg class="rings" viewBox="-340 -340 680 680" aria-hidden="true" focusable="false">
+  {
+    rings.map((ring, i) => (
+      <path d={ring.d} pathLength="1" class={ring.late ? "late" : undefined} style={`--i:${i}`} />
+    ))
+  }
+</svg>

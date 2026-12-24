@@ -1,5 +1,5 @@
 ---
-import "@fontsource-variable/source-sans-3";
+import "@fontsource-variable/schibsted-grotesk";
 import "../styles/global.css";
 import { site } from "../site";
 import { LANGS, paths, t, type Lang } from "../i18n";
@@ -26,7 +26,7 @@ const href = (l: Lang) => paths[l][page ?? "home"];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     {description && <meta name="description" content={description} />}
-    <meta name="theme-color" content="#1f4d4a" />
+    <meta name="theme-color" content="#eef1f3" />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/logo.svg" />
     <meta property="og:title" content={pageTitle} />
