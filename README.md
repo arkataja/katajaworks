@@ -1,15 +1,16 @@
 # KatajaWorks
 
-The company website: a contact point in Finnish, Swedish and English.
+The company website: a contact point in Finnish and English (we serve customers in
+Swedish too, but the site has no Swedish version).
 Astro 7, static pages on Cloudflare Workers; the contact form is the one dynamic page.
 
 | URL | File |
 |---|---|
-| `/`, `/sv`, `/en` | `src/pages/…/index.astro` → `src/components/Home.astro`, text in `src/content/home/<lang>.md` |
-| `/tietosuoja`, `/sv/dataskydd`, `/en/privacy` | `src/components/Privacy.astro`, text in `src/content/privacy/<lang>.md` |
+| `/`, `/en` | `src/pages/…/index.astro` → `src/components/Home.astro`, text in `src/content/home/<lang>.md` |
+| `/tietosuoja`, `/en/privacy` | `src/components/Privacy.astro`, text in `src/content/privacy/<lang>.md` |
 | `/contact` (POST) | `src/pages/contact.astro`: emails the message to `site.email`, never stores it |
 
-Company details are in `src/site.ts`; the layout's and the form's text in all three languages in
+Company details are in `src/site.ts`; the layout's and the form's text in both languages in
 `src/i18n.ts`.
 
 ## Commands

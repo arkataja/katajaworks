@@ -32,14 +32,14 @@ const problems: string[] = [];
 try {
   await waitForServer();
 
-  // Pages: answer directly (no /sv → /sv/ redirect), in their language, with the switcher.
+  // Pages: answer directly (no /en → /en/ redirect), in their language, with the switcher.
   for (const lang of LANGS) {
     for (const [page, path] of Object.entries(paths[lang])) {
       const r = await get(path);
       const label = `${path} (${page})`;
       if (r.status !== 200) problems.push(`${label}: ${r.status}, expected 200`);
       else {
-        for (const text of [`<html lang="${lang}"`, `hreflang="fi" href="${site.url}${paths.fi[page as "home"]}"`, `href="${paths.sv[page as "home"]}" lang="sv"`]) {
+        for (const text of [`<html lang="${lang}"`, `hreflang="fi" href="${site.url}${paths.fi[page as "home"]}"`, `href="${paths.en[page as "home"]}" lang="en"`]) {
           if (!r.body.includes(text)) problems.push(`${label}: does not contain ${text}`);
         }
       }
@@ -47,7 +47,7 @@ try {
     const home = await get(paths[lang].home);
     if (!home.body.includes(STRINGS[lang].form.send) || !home.body.includes('action="/contact"')) problems.push(`${paths[lang].home}: no contact form`);
   }
-  for (const [path, status] of [["/tata-sivua-ei-ole", 404], ["/sv/finns-inte", 404], ["/contact", 200], ["/contact?lang=en", 200]] as const) {
+  for (const [path, status] of [["/tata-sivua-ei-ole", 404], ["/en/no-such-page", 404], ["/contact", 200], ["/contact?lang=en", 200]] as const) {
     const r = await get(path);
     if (r.status !== status) problems.push(`${path}: ${r.status}, expected ${status}`);
   }
@@ -55,12 +55,12 @@ try {
   // The contact form: a filled honeypot looks sent but sends nothing, invalid input shows the
   // error, 3 messages are sent (logged) and the 4th within the minute is refused (CONTACT_LIMIT).
   const sentCount = () => output.split("[dev mode] Contact message").length - 1;
-  const f = STRINGS.sv.form;
+  const f = STRINGS.en.form;
   const post = async (fields: Record<string, string>) => {
     const res = await fetch(`${base}/contact`, {
       method: "POST",
       headers: { Origin: base, "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ lang: "sv", name: "Savutesti", email: "smoke@example.fi", message: "Savutestin viesti.", ...fields }),
+      body: new URLSearchParams({ lang: "en", name: "Savutesti", email: "smoke@example.fi", message: "Savutestin viesti.", ...fields }),
     });
     return { status: res.status, body: await res.text() };
   };

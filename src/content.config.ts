@@ -2,8 +2,8 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-// One file per language: src/content/<collection>/<fi|sv|en>.md (the id is the language).
-const perLang = (dir: string) => glob({ pattern: "{fi,sv,en}.md", base: `./src/content/${dir}` });
+// One file per language: src/content/<collection>/<fi|en>.md (the id is the language).
+const perLang = (dir: string) => glob({ pattern: "{fi,en}.md", base: `./src/content/${dir}` });
 
 /** The front page: the hero's lead in frontmatter, the sections (## headings) in the body. */
 const home = defineCollection({

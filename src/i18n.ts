@@ -1,16 +1,15 @@
 /**
- * Languages: Finnish at /, Swedish at /sv, English at /en. Every visible text of the layout and
- * the form is here in all three; longer text is in src/content/<collection>/<lang>.md.
- * A new text: add it to all three languages.
+ * Languages: Finnish at /, English at /en. Every visible text of the layout and the form is
+ * here in both; longer text is in src/content/<collection>/<lang>.md.
+ * A new text: add it to both languages.
  */
-export const LANGS = ["fi", "sv", "en"] as const;
+export const LANGS = ["fi", "en"] as const;
 export type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = "fi";
 
 /** Each language's own name for its pages. */
 export const paths: Record<Lang, { home: string; privacy: string }> = {
   fi: { home: "/", privacy: "/tietosuoja" },
-  sv: { home: "/sv", privacy: "/sv/dataskydd" },
   en: { home: "/en", privacy: "/en/privacy" },
 };
 
@@ -49,40 +48,6 @@ const fi = {
 };
 export type Strings = typeof fi;
 
-const sv: Strings = {
-  langName: "Svenska",
-  skipToContent: "Hoppa till innehållet",
-  frontPage: "startsida",
-  languageMenu: "Språk",
-  businessId: "FO-nummer",
-  privacy: "Dataskydd",
-  contactUs: "Kontakta oss",
-  phone: "Telefon",
-  email: "E-post",
-  notFoundTitle: "Sidan hittades inte",
-  notFoundText: "Sidan du söker finns inte.",
-  form: {
-    title: "Skicka ett meddelande",
-    name: "Namn",
-    email: "E-post",
-    emailHint: "Vi svarar till den här adressen.",
-    message: "Meddelande",
-    send: "Skicka meddelandet",
-    privacyBefore: "Dina uppgifter används endast för att besvara ditt meddelande. Läs ",
-    privacyLink: "dataskyddsbeskrivningen",
-    privacyAfter: ".",
-    nameError: "Skriv ditt namn.",
-    emailError: "Kontrollera e-postadressen.",
-    messageError: "Skriv ett meddelande.",
-    tooLong: "Meddelandet är för långt.",
-    tooMany: "För många meddelanden har skickats på kort tid. Försök igen om en stund eller skicka e-post till",
-    failed: "Meddelandet kunde inte skickas. Skicka e-post till",
-    sentTitle: "Tack för ditt meddelande!",
-    sentText: "Meddelandet har kommit fram. Vi svarar så snart som möjligt.",
-    back: "Tillbaka till startsidan",
-  },
-};
-
 const en: Strings = {
   langName: "English",
   skipToContent: "Skip to content",
@@ -117,6 +82,6 @@ const en: Strings = {
   },
 };
 
-export const STRINGS: Record<Lang, Strings> = { fi, sv, en };
+export const STRINGS: Record<Lang, Strings> = { fi, en };
 export const t = (lang: Lang): Strings => STRINGS[lang];
 export const isLang = (value: unknown): value is Lang => (LANGS as readonly unknown[]).includes(value);
