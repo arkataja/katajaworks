@@ -38,10 +38,9 @@ p { margin: 0 0 1rem; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: 1rem; background: var(--raised); color: var(--text); padding: .5rem 1rem; z-index: 10; }
 
-/* Header: logo and name, language switcher. Sits on the page colour, over the hero. */
+/* Header: the language switcher only. Sits on the page colour, over the hero. */
 .site-header { position: relative; z-index: 2; }
-.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; }
-.brand { display: flex; align-items: center; gap: .65rem; color: #fff; text-decoration: none; font-size: 1.15rem; font-weight: 700; letter-spacing: -.01em; line-height: 1.1; }
+.header-inner { display: flex; align-items: center; justify-content: flex-end; gap: 1rem; padding-block: 1.1rem; }
 .lang-switch { list-style: none; display: flex; gap: .2rem; margin: 0; padding: 0; }
 .lang-switch a { display: block; color: var(--muted); text-decoration: none; font-size: .85rem; font-weight: 600; padding: .3rem .55rem; border-radius: 4px; }
 .lang-switch a:hover { color: #fff; background: var(--raised); }
@@ -124,7 +123,8 @@ input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 
 .site-footer { background: var(--deep); color: var(--muted); font-size: .95rem; }
 .site-footer a { color: var(--text); }
 .site-footer address { font-style: normal; }
-.footer-name { color: #fff; font-size: 1.05rem; }
+.footer-name { color: #fff; font-size: 1.05rem; font-weight: 700; text-decoration: none; }
+.site-footer a.footer-name:hover { text-decoration: underline; }
 .footer-inner { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); padding-block: 2rem 2.5rem; border-top: 1px solid var(--line); }
 .footer-end { text-align: right; }
 @media (max-width: 640px) { .footer-end { text-align: left; } }

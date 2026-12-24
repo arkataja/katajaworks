@@ -46,10 +46,6 @@ const href = (l: Lang) => paths[l][page ?? "home"];
     <a class="skip" href="#content">{s.skipToContent}</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a href={paths[lang].home} class="brand" aria-label={`${site.name} – ${s.frontPage}`}>
-          <img src="/logo.svg" alt="" width="40" height="40" />
-          <span>{site.name}</span>
-        </a>
         <ul class="lang-switch" aria-label={s.languageMenu}>
           {
             LANGS.map((l) => (
@@ -71,7 +67,7 @@ const href = (l: Lang) => paths[l][page ?? "home"];
     <footer class="site-footer">
       <div class="wrap footer-inner">
         <div>
-          <strong class="footer-name">{site.name}</strong>
+          <a class="footer-name" href={paths[lang].home} aria-label={`${site.name} – ${s.frontPage}`}>{site.name}</a>
           {site.businessId && <div>{s.businessId} {site.businessId}</div>}
         </div>
         <address>
