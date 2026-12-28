@@ -8,9 +8,9 @@
   "vars": {
     // "console" = contact messages are only logged (development ONLY)
     // "resend"  = sent via Resend (requires the RESEND_API_KEY secret)
-    "EMAIL_MODE": "console",
+    "EMAIL_MODE": "resend",
     // Sender address on a domain verified in Resend. Replies go to the visitor.
-    "EMAIL_FROM_ADDRESS": "lomake@mail.example.com"
+    "EMAIL_FROM_ADDRESS": "contactform@mail.katajaworks.fi"
   },
   // Contact form rate limit per visitor IP: 3 sends a minute (the only periods offered are
   // 10 and 60 seconds). With the honeypot field this keeps bots from flooding the inbox.

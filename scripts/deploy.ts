@@ -19,7 +19,8 @@ if (vars.EMAIL_MODE !== "resend") problems.push(`wrangler.jsonc: EMAIL_MODE is "
 for (const [key, value] of Object.entries({ "wrangler.jsonc EMAIL_FROM_ADDRESS": vars.EMAIL_FROM_ADDRESS, "src/site.ts url": site.url, "src/site.ts email": site.email })) {
   if (!value || /example\./.test(String(value))) problems.push(`${key} is a placeholder ("${value ?? ""}")`);
 }
-if (!site.businessId) problems.push("src/site.ts businessId (Y-tunnus) is not set");
+// Optional until the company is registered: the footer leaves the line out when it is unset.
+if (!site.businessId) console.warn("Note: src/site.ts businessId (Y-tunnus) is not set; the footer shows none.");
 if (problems.length) {
   console.error(`Not deploying:\n${problems.map((p) => `  - ${p}`).join("\n")}`);
   process.exit(1);

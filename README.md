@@ -31,7 +31,7 @@ npm run deploy     # refuses placeholder settings, then builds and deploys
 
 ## Going to production (once)
 
-1. Fill in `src/site.ts`: the real `url`, `email` and `businessId`. Check the texts in `src/content/`.
+1. Fill in `src/site.ts`: the real `url` and `email`, and `businessId` once you have one. Check the texts in `src/content/`.
 2. Verify a sending domain in [Resend](https://resend.com) (e.g. `mail.katajaworks.fi`) and set
    `EMAIL_FROM_ADDRESS` in `wrangler.jsonc` to an address on it.
 3. `npx wrangler secret put RESEND_API_KEY --name katajaworks`
