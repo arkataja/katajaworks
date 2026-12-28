@@ -1,17 +1,17 @@
 ---
-description: Ohjelmistokehitystä ja verkkopalveluita – selkeästi, käytännönläheisesti ja ilman turhaa monimutkaisuutta.
+description: Modernit ja nopeat verkkosivut sekä räätälöidyt verkkosovellukset kustannustehokkaasti.
 ---
 
-## Mitä teemme
+## Palvelut
 
 - **Verkkosivut ja verkkopalvelut**\
-  Nopeat ja helppokäyttöiset sivustot, joita on helppo pitää ajan tasalla.
+  Suunnittelemme ja toteutamme modernit verkkosivut edukkaasti. Sivut toimivat nopeasti ja sujuvasti kaikilla laitteilla.
 - **Ohjelmistokehitys**\
-  Räätälöidyt työkalut ja integraatiot, jotka sopivat juuri teidän tapaanne toimia.
-- **Konsultointi**\
-  Apua teknisiin valintoihin, arkkitehtuuriin ja hankintoihin, ymmärrettävällä kielellä.
+  Kehitämme verkkosivujen ympärille räätälöityjä ratkaisuja, kuten verkkosovelluksia, työkaluja ja integraatioita. Laajuus määräytyy tarpeesi mukaan.
 
-## Näin aloitetaan
+Autamme myös teknisissä valinnoissa ja hankinnoissa.
 
-Kerro lyhyesti, mitä tarvitset – valmista määrittelyä ei tarvita. Käydään tilanne läpi
-yhdessä ja sovitaan sitten, miten edetään. Palvelemme suomeksi ja englanniksi.
+## Näin aloitamme
+
+Kerro lyhyesti, mitä tarvitset. Valmista määrittelyä ei tarvita. Käymme tarpeesi läpi
+yhdessä ja sovimme sen jälkeen etenemisestä. Palvelemme suomeksi ja englanniksi.

@@ -1,17 +1,17 @@
 ---
-description: Software development and web services – clear, practical and without needless complexity.
+description: Modern, fast websites and tailored web applications at an affordable price.
 ---
 
-## What we do
+## Services
 
 - **Websites and web services**\
-  Fast, easy-to-use sites that are simple to keep up to date.
+  We design and build modern, affordable websites. They work quickly and smoothly on every device.
 - **Software development**\
-  Tailored tools and integrations that fit the way you work.
-- **Consulting**\
-  Help with technical choices, architecture and procurement, in plain language.
+  We develop tailored solutions around websites, such as web applications, tools and integrations. The scope depends on what you need.
 
-## How we get started
+We also help with technical choices and procurement.
 
-Tell us briefly what you need – no finished specification required. We go through the
-situation together and then agree on how to proceed. We work in Finnish and English.
+## How we start
+
+Tell us briefly what you need. You do not need a finished specification. We go through your
+needs together and then agree on the next steps. We work in Finnish and English.
