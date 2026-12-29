@@ -7,7 +7,11 @@
   "observability": { "enabled": true },
   // The production domain: deploying creates its DNS record and certificate (the zone is in the
   // same Cloudflare account). The workers.dev address stays on for checking a deploy.
-  "routes": [{ "pattern": "katajaworks.fi", "custom_domain": true }],
+  // www serves the same pages; their canonical link (Base.astro) names the address without www.
+  "routes": [
+    { "pattern": "katajaworks.fi", "custom_domain": true },
+    { "pattern": "www.katajaworks.fi", "custom_domain": true }
+  ],
   "workers_dev": true,
   "vars": {
     // "console" = contact messages are only logged (development ONLY)
