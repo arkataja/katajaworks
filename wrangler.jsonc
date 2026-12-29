@@ -5,6 +5,10 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
+  // The production domain: deploying creates its DNS record and certificate (the zone is in the
+  // same Cloudflare account). The workers.dev address stays on for checking a deploy.
+  "routes": [{ "pattern": "katajaworks.fi", "custom_domain": true }],
+  "workers_dev": true,
   "vars": {
     // "console" = contact messages are only logged (development ONLY)
     // "resend"  = sent via Resend (requires the RESEND_API_KEY secret)

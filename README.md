@@ -37,4 +37,5 @@ npm run deploy     # refuses placeholder settings, then builds and deploys
 3. `npx wrangler secret put RESEND_API_KEY --name katajaworks`
 4. Set `EMAIL_MODE` to `"resend"` in `wrangler.jsonc`. For local development, override it with
    `EMAIL_MODE=console` in `.dev.vars` (not committed).
-5. `npm run deploy`, then add the custom domain to the Worker in the Cloudflare dashboard.
+5. `npm run deploy`. It also connects the domain in `routes` (`wrangler.jsonc`); the domain must be
+   an active zone in the same Cloudflare account.
